@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>i3oy74i</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Base System Fonts & Clean Reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: #ffffff; }
+    body { 
+      font-family: "Noto Sans Thai Looped", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+      line-height: 1.65; 
+      color: #1a1a1a; 
+      background-color: #ffffff; 
+      padding: 0;
+    }
+    
+    /* Layout Containers */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 60px 0; }
+    
+    /* Typography */
+    h1, h2, h3, h4 { color: #000000; font-weight: 800; letter-spacing: -0.5px; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; }
+    h2 { font-size: 1.8rem; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+    h3 { font-size: 1.25rem; margin-bottom: 16px; color: #111; }
+    p { margin-bottom: 16px; color: #333; font-size: 1.05rem; }
+    strong { color: #000000; font-weight: 600; }
+    
+    /* Navigation */
+    nav { 
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.9); 
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e5e7eb; padding: 16px 0;
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { color: #4b5563; text-decoration: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px; transition: color 0.2s; }
+    .nav-links a:hover { color: #000000; }
+
+    /* Divider */
+    hr { border: 0; border-top: 1px solid #e5e7eb; margin: 0; }
+
+    /* Hero Section Elements */
+    .hero-avatar {
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      margin: 0 auto 20px auto;
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .hero-eyebrow { color: #6b7280; font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .stats-grid { list-style: none; display: flex; flex-wrap: wrap; gap: 16px; padding: 0; margin-top: 32px; }
+    .stats-grid li { 
+      background: #f9fafb; border: 1px solid #e5e7eb; padding: 14px 20px; border-radius: 12px; flex: 1; min-width: 160px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .stats-grid li strong { font-size: 1.6rem; display: block; line-height: 1.2; font-weight: 800; color: #000; }
+    .stats-grid li span { font-size: 0.8rem; color: #6b7280; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+
+    /* Tags/Chips */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; justify-content: center; }
+    .tag { background: #f3f4f6; color: #1f2937; padding: 6px 14px; font-size: 0.8rem; font-weight: 600; border-radius: 8px; border: 1px solid #e5e7eb; }
+    .tag.green { background: #000000; color: #ffffff; border-color: #000000; }
+
+    /* About Section */
+    .about-text { font-size: 1.1rem; color: #374151; }
+    .about-text p { margin-bottom: 18px; }
+    .rehire-badge { background: #f3f4f6; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 0.95rem; color: #000; }
+    blockquote { 
+      background: #f9fafb; border-left: 4px solid #000000; padding: 20px; 
+      border-radius: 0 12px 12px 0; margin: 32px 0; font-style: italic; box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    blockquote p { color: #111827; margin-bottom: 8px; font-size: 1.05rem; font-weight: 500; }
+    cite { display: block; font-size: 0.8rem; color: #6b7280; font-style: normal; font-weight: 600; letter-spacing: 0.5px; }
+
+    /* Bullet Grid List */
+    .roles-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+    .roles-list li { background: #ffffff; border: 1px solid #e5e7eb; padding: 20px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.01); }
+
+    /* Spec List / Cards Components */
+    .specs-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 16px; }
+    .spec-card { background: #f9fafb; padding: 20px; border-radius: 12px; border: 1px solid #e5e7eb; }
+    .spec-card h4 { font-size: 0.9rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    .spec-card ul { list-style: none; padding: 0; margin: 0; }
+    .spec-card li { padding: 6px 0; display: flex; justify-content: space-between; font-size: 0.95rem; border-bottom: 1px solid #f3f4f6; }
+    .spec-card li:last-child { border-bottom: none; }
+
+    /* Section Headers Style (Shared) */
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 0.95;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+    }
+    .section-note {
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 1px;
+      color: #6b7280;
+      text-align: right;
+    }
+
+    /* Workflow Spec-Card Container Styles */
+    .workflow-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .wf-spec-card {
+      background: #f9fafb;
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .wf-spec-card:hover {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      border-color: #000000;
+    }
+    .wf-spec-card h4 {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+      font-family: monospace;
+      display: flex;
+      justify-content: space-between;
+    }
+    .wf-spec-card h4 .step-num {
+      font-size: 50px;
+      font-weight: 900;
+      color: #000000;
+    }
+    .wf-spec-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #000000;
+      margin-bottom: 10px;
+    }
+    .wf-spec-desc {
+      font-size: 0.95rem;
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .wf-spec-tag {
+      align-self: flex-start;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: #000000;
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Pricing Section Elements */
+    .table-container { width: 100%; overflow-x: auto; margin-top: 16px; margin-bottom: 24px; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; min-width: 600px; }
+    th, td { padding: 16px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; color: #111827; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f9fafb; }
+    .price { font-size: 1.15rem; font-weight: 800; color: #000000; line-height: 1.2;gap: 2px; }
+    .price small { display: block; font-size: 0.7rem; color: #6b7280; font-weight: 700; margin-top: 4px; }
+    .alert-box { background: #fffbeb; color: #b45309; padding: 16px; font-size: 0.95rem; border-radius: 10px; border: 1px solid #fef3c7; margin: 24px 0; font-weight: 500; line-height: 1.5; }
+    .info-box { margin-top: 32px; font-size: 0.9rem; color: #4b5563; background: #f9fafb; padding: 20px; border-radius: 12px; border: 1px solid #e5e7eb; }
+    .info-box ul { margin: 12px 0 0 0; padding-left: 20px; }
+    .info-box li { margin-bottom: 8px; }
+    .info-box li:last-child { margin-bottom: 0; }
+
+    /* Showcase Section Styles */
+    .showcase-section { background-color: #ffffff; }
+    .showcase-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; color: #000000; margin-top: 32px; margin-bottom: 16px; font-family: monospace; }
+    .showcase-divider { height: 1px; background-color: #e5e7eb; margin: 48px 0; }
+    .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .video-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .video-cell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .video-cell iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+    /* Responsive Setup (Media Queries) */
+    @media (max-width: 900px) {
+      .video-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      section { padding: 40px 0; }
+      .stats-grid li { flex: none; width: 100%; }
+      .hero-avatar { margin: 0 auto 20px auto; }
+      .video-grid, .video-grid-2 { grid-template-columns: 1fr; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" style="color:#000000; font-weight:900; text-decoration:none; font-size:1.2rem; letter-spacing:-0.5px;">i3oy74i<span style="color:#6b7280; font-weight:400;">.dev</span></a>
+      <div class="nav-links">
+        <a href="#about">ABOUT</a>
+        <a href="#workflow">WORKFLOW</a>
+        <a href="#pricing">PRICING</a>
+        <a href="#showcase">SHOWCASE</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <section style="padding-top: 50px; text-align: center;">
+      <img
+        src="https://scontent.fbkk5-1.fna.fbcdn.net/v/t39.30808-6/710596722_4327272587541160_755027915796791043_n.jpg?stp=dst-jpg_tt6&cstp=mx1500x1500&ctp=s1500x1500&_nc_cat=109&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=C1UZtvlx6i8Q7kNvwEOw58A&_nc_oc=AdorWAg_c8MO2j8Cre6g_DsKKKhMfAfewa8LzfxkGbLhXM-jUPR91HDAOx_nx0fIAnE&_nc_zt=23&_nc_ht=scontent.fbkk5-1.fna&_nc_gid=_r8f0cjCBsRISyDxB34aOA&_nc_ss=7b2a8&oh=00_Af-2YJvGbMj_ySXzYBDszztgDnGdq97Z6f7He67R0Cx99g&oe=6A3946E9"
+        alt="บอย ไตรภพ"
+        width="150" height="150"
+      >
+      
+      <div class="hero-eyebrow">BANGKOK, THAILAND // 6 YRS EXP // MULTIMEDIA GRADUATE</div>
+      <h1 style="text-align: center;">TAIPHOP PLANGNONGSAENG</h1>
+
+      <div class="tags">
+        <span class="tag">VIDEO EDITOR</span>
+        <span class="tag">CREATOR</span>
+        <span class="tag">WEB DEV</span>
+        <span class="tag">STORYTELLING</span>
+        <span class="tag">AI_POWERED</span>
+      </div>
+
+      <ul class="stats-grid" style="text-align: left;">
+        <li>
+          <strong>6 ปี</strong>
+          <span>ประสบการณ์ทำงาน</span>
+        </li>
+        <li>
+          <strong>3 in 1</strong>
+          <span>วิดีโอ + เว็บ + AI</span>
+        </li>
+        <li>
+          <strong>2 ครั้ง</strong>
+          <span>แก้ไขงานฟรี</span>
+        </li>
+        <li>
+          <strong>ครบวงจร</strong>
+          <span>ทุกแพลตฟอร์ม</span>
+        </li>
+        <li>
+          <strong>30 วัน</strong>
+          <span>เก็บรักษาไฟล์ดราฟต์</span>
+        </li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section id="about">
+      <p style="color:#ffffff; font-size:0.8rem; font-weight:700; letter-spacing:1px; margin-bottom:4px;">MISSION_STATEMENT // 00</p>
+      <h2>DIGITAL CRAFTSMAN</h2>    
+      
+      <div class="about-text">
+        <p>จบด้าน <strong>Multimedia</strong> โดยตรง พร้อมประสบการณ์ทำงานกว่า <strong>6 ปี</strong> ผมผสมผสาน Video Editing, Web Development และ AI เพื่อสร้างผลงานดิจิทัลที่ใช้งานได้จริง</p>
+        <p>ถนัดสายงาน <strong>Storytelling</strong> ที่ใช้ภาพและเสียงช่วยให้คนดูเข้าใจเนื้อหาได้อย่างลึกซึ้ง — ย่อยเรื่องยากเฉพาะทาง เช่น อาหารเสริม, วิทยาศาสตร์, คอร์สออนไลน์ ให้เข้าใจง่าย น่าติดตาม และน่าเชื่อถือ</p>
+        <p>อัตราการจ้างซ้ำสูง <span class="rehire-badge">High Rehire Rate</span> เป็นการันตีความไว้วางใจจากผู้ว่าจ้างมาโดยตลอด</p>
+      </div>
+
+      <blockquote>
+        <p>"ลักษณะการทำงานเน้นการทดลอง พัฒนา และปรับปรุงอย่างต่อเนื่อง ให้ความสำคัญทั้งด้านฟังก์ชันและความสวยงาม เพื่อสร้างผลงานที่ใช้งานได้จริงและมีเอกลักษณ์เฉพาะตัว"</p>
+        <cite>— i3oy74i</cite>
+      </blockquote>
+
+      <h3 style="margin-top: 40px; margin-bottom: 4px;">Core Roles</h3>
+      <ul class="roles-list">
+        <li>
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">🎬</div>
+          <strong style="display: block; font-size: 1.1rem; color: #000; margin-bottom: 4px;">Creative Technologist</strong>
+          <span style="color: #6b7280; font-size: 0.85rem; display: block; line-height: 1.5;">ผสานจินตนาการและการตัดต่อเข้ากับสถาปัตยกรรมการเขียน Code อย่างลงตัว</span>
+        </li>
+        <li>
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">⚡</div>
+          <strong style="display: block; font-size: 1.1rem; color: #000; margin-bottom: 4px;">Automation Builder</strong>
+          <span style="color: #6b7280; font-size: 0.85rem; display: block; line-height: 1.5;">วางระบบและเครื่องมือช่วยจัดการ เพื่อลด Manual Workflow และประหยัดเวลา</span>
+        </li>
+        <li>
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">🧠</div>
+          <strong style="display: block; font-size: 1.1rem; color: #000; margin-bottom: 4px;">AI Prompt Engineer</strong>
+          <span style="color: #6b7280; font-size: 0.85rem; display: block; line-height: 1.5;">ขับเคลื่อนชิ้นงานด้วยเทคโนโลยี Generative AI เพิ่มประสิทธิภาพอย่างแม่นยำ</span>
+        </li>
+      </ul>
+
+      <p style="color:#9ca3af; font-size:0.8rem; font-weight:700; letter-spacing:1px; margin-top:48px; margin-bottom:4px;">SPECS // 01</p>
+      <div class="specs-container">
+        <div class="spec-card">
+          <h4>👤 Personal Profile</h4>
+          <ul>
+            <li><strong>ชื่อ:</strong> <span>ไตรภพ แปลงหนองแซง</span></li>
+            <li><strong>Background:</strong> <span>Multimedia Grad</span></li>
+            <li><strong>Experience:</strong> <span>6+ Years</span></li>
+          </ul>
+        </div>
+
+        <div class="spec-card">
+          <h4>🚀 Expertise & Platforms</h4>
+          <ul>
+            <li><strong>Specialization:</strong> <span>Video + Web + AI</span></li>
+            <li><strong>Platforms:</strong> <span>YT / TikTok / Reels</span></li>
+            <li><strong>Output Resolution:</strong> <span>1080p / 4K</span></li>
+          </ul>
+        </div>
+
+        <div class="spec-card">
+          <h4>📬 Delivery & Contact</h4>
+          <ul>
+            <li><strong>Review via:</strong> <span>Google Drive</span></li>
+            <li><strong>Email:</strong> <span style="font-weight: 600;">i3oy74i@gmail.com</span></li>
+            <li><strong>Status:</strong> <span style="color:#059669; font-weight:bold;">● AVAILABLE</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="workflow">
+
+      <p style="color:#ffffff; font-size:0.8rem; font-weight:700; letter-spacing:1px; margin-bottom:4px;">workflow</p>
+        <h2>WORKFLOW ขั้นตอนการทำงาน</h2>
+      
+      <div class="workflow-container">
+        <div class="wf-spec-card">
+          <h4><span>INITIAL BRIEF</span> <span class="step-num">01</span></h4>
+          <div class="wf-spec-title">รับบรีฟ</div>
+          <div class="wf-spec-desc">ส่ง Raw Footage, คอนเซปต์ และ Reference ที่ต้องการเพื่อประเมินหน้างานและทิศทางของงาน</div>
+        </div>
+        
+        <div class="wf-spec-card">
+          <h4><span>AGREEMENT</span> <span class="step-num">02</span></h4>
+          <div class="wf-spec-title">ตกลงเงื่อนไข</div>
+          <div class="wf-spec-desc">สรุปราคา ระยะเวลาในการดำเนินงาน จำนวนครั้งการปรับแก้ไข และกำหนดวันจบงานที่ชัดเจน</div>
+        </div>
+        
+        <div class="wf-spec-card">
+          <h4><span>PRODUCTION</span> <span class="step-num">03</span></h4>
+          <div class="wf-spec-title">การผลิตขั้นสูง</div>
+          <div class="wf-spec-desc">Recheck Footage → Cutting & Color → Motion Text → วาง SFX / BGM ขับเคลื่อนด้วยระบบไอเดียเชิงลึก</div>
+          <span class="wf-spec-tag">POST-PRODUCTION</span>
+        </div>
+        
+        <div class="wf-spec-card">
+          <h4><span>FIRST REVIEW</span> <span class="step-num">04</span></h4>
+          <div class="wf-spec-title">ส่งตรวจ Draft 0</div>
+          <div class="wf-spec-desc">ส่งมอบงานดราฟต์แรกให้ตรวจสอบและรีวิวผ่าน Google Drive เพื่อความสะดวก รวดเร็ว และแม่นยำ</div>
+        </div>
+        
+        <div class="wf-spec-card">
+          <h4><span>ADJUSTMENT</span> <span class="step-num">05</span></h4>
+          <div class="wf-spec-title">ปรับแก้ไข</div>
+          <div class="wf-spec-desc">ดำเนินการปรับปรุงโครงสร้าง คัทติ้ง หรือรายละเอียดเพิ่มเติมตามคอมเมนต์และ Feedback ของลูกค้า</div>
+        </div>
+        
+        <div class="wf-spec-card">
+          <h4><span>FINAL DELIVERY</span> <span class="step-num">06</span></h4>
+          <div class="wf-spec-title">ส่งมอบ Master</div>
+          <div class="wf-spec-desc">ส่งมอบไฟล์คุณภาพสูงความละเอียด Full HD / 4K ตามที่ตกลง พร้อมส่งมอบ Working File (ถ้าต้องการ)</div>
+          <span class="wf-spec-tag">1080P / 4K OUTPUT</span>
+        </div>
+        
+        <div class="wf-spec-card">
+          <h4><span>AFTER-SALES</span> <span class="step-num">07</span></h4>
+          <div class="wf-spec-title">หลังการขาย</div>
+          <div class="wf-spec-desc">Asset Vault — ระบบสำรองข้อมูล ปลอดภัย หายห่วง เก็บรักษาไฟล์งานฟรี 30 วัน นับจากวันที่อนุมัติ Master</div>
+          <span class="wf-spec-tag">FREE 30-DAY VAULT</span>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="pricing">
+      <p style="color:#ffffff; font-size:0.8rem; font-weight:700; letter-spacing:1px; margin-bottom:4px;">PRICING_PLANS // 02</p>
+      <h2>SERVICE PACKAGES</h2>
+      <p style="color:#4b5563;">ราคาปรับได้ตามความยาก จ้างจำนวนมาก ต่อรองได้ // ระยะเวลาดำเนินงาน 3–7 วันทำการ</p>
+      
+      <h3 style="margin-top:32px;">ตารางแพ็กเกจหลัก</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>แพ็กเกจหลัก</th>
+              <th>ความยาว</th>
+              <th>ราคาเริ่มต้น</th>
+              <th>ระยะเวลา</th>
+              <th>แก้ไขฟรี</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Short-form Starter</strong><br><span style="color:#6b7280; font-size:0.85rem;">TikTok / Reels / Shorts / คลิปเปิดตัวสั้นๆ</span></td>
+              <td style="font-weight:600;">&le; 1 นาที</td>
+              <td class="price">฿500–2,000<small>THB STARTING</small></td>
+              <td>1–2 วัน</td>
+              <td style="font-weight:600; ">ฟรี 3 ครั้ง</td>
+            </tr>
+            <tr>
+              <td><strong>คลิปสั้นทั่วไป / Vlog / สัมภาษณ์</strong><br><span style="color:#666; font-size:0.85rem;">STANDARD SHORT FORM (ใส่ซับไตเติล + เอฟเฟกต์พื้นฐาน)</span></td>
+              <td style="font-weight:600;">1–3 นาที</td>
+              <td class="price">฿2,500<small>THB STARTING</small></td>
+              <td>2–3 วัน</td>
+              <td style="font-weight:600; ">ฟรี 2 ครั้ง</td>
+            </tr>
+            <tr>
+              <td><strong>Cinematic Short / Premium Ad</strong><br><span style="color:#666; font-size:0.85rem;">สไตล์ภาพยนตร์, เกรดดิ้งสีพรีเมียม, เน้น Storytelling ชวนติดตาม</span></td>
+              <td style="font-weight:600;">1–3 นาที</td>
+              <td class="price">฿3,500<small>THB STARTING</small></td>
+              <td>3–4 วัน</td>
+              <td style="font-weight:600;">ฟรี 2 ครั้ง</td>
+            </tr>
+            <tr>
+              <td><strong>Long-form Content / YouTube</strong><br><span style="color:#666; font-size:0.85rem;">คลิปความยาวปานกลาง, รายการ, คอร์สออนไลน์, สอนหนังสือ</span></td>
+              <td style="font-weight:600;">5–10 นาที</td>
+              <td class="price">฿4,500+<small>THB STARTING</small></td>
+              <td>4–5 วัน</td>
+              <td style="font-weight:600;">ฟรี 2 ครั้งผ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert-box">
+        ⚠️ <strong>ราคาเริ่มต้น:</strong> อาจปรับเพิ่ม/ลด ตามความยากง่ายของเนื้อหาและงานตัดต่อ // ในกรณีที่สั่งจ้างพร้อมกันหลายคลิปสามารถคุยราคาพิเศษและต่อรองได้ครับ
+      </div>
+
+      <h3 style="margin-top:40px;">บริการเสริม และแพ็กเกจรายเดือน</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>บริการ / รูปแบบการจ้าง</th>
+              <th>รายละเอียดเงื่อนไขเพิ่มเติม</th>
+              <th>ราคา</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Monthly Retainer (คุ้มที่สุด)</strong></td>
+              <td style="color:#4b5563;">จ้างเหมาจ่ายรายเดือน (จำกัด 10-12 คลิปสั้น/เดือน) มั่นใจคิวงานว่างแน่นอน</td>
+              <td class="price">฿15,000–25,000<small>/ เดือน</small></td>
+            </tr>
+            <tr>
+              <td><strong>Fast Track (งานด่วน)</strong></td>
+              <td style="color:#4b5563;">ดันคิวงานขึ้นให้ทันที ส่งดราฟต์แรกภายใน 24 ชั่วโมงหลังจากบรีฟเสร็จ</td>
+              <td class="price">+฿1,000<small>/ คลิป</small></td>
+            </tr>
+            <tr>
+              <td><strong>Extra Revision</strong></td>
+              <td style="color:#4b5563;">ขอแก้งานเพิ่มเติมจากจำนวนครั้งที่กำหนดในแพ็กเกจหลัก (ต่อครั้ง)</td>
+              <td class="price">฿300<small>/ ครั้ง</small></td>
+            </tr>
+            <tr>
+              <td><strong>Raw Footage Delivery</strong></td>
+              <td style="color:#4b5563;">ขอซื้อไฟล์โปรเจกต์ดิบและทรัพยากรทั้งหมด (Project File / Assets)</td>
+              <td class="price">+30%<small>ของราคางาน</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        <strong style="font-size:1rem; display:block; margin-bottom:4px;">📌 ข้อตกลงและเงื่อนไขการทำงาน:</strong>
+        <ul>
+          <li>มัดจำ 50% ก่อนเริ่มงาน (สำหรับลูกค้าใหม่) และชำระส่วนที่เหลือหลังตรวจดราฟต์สุดท้ายเสร็จสิ้น</li>
+          <li>การแก้ไขงานที่เกินขอบเขตจากบรีฟเดิม (เช่น เปลี่ยนสคริปต์กลางคัน หรือเปลี่ยนฟุตเทจใหม่ทั้งหมด) จะคิดค่าบริการเพิ่มตามตกลง</li>
+          <li>หลังจากส่งมอบงานแล้ว จะทำการ <strong>เก็บรักษาไฟล์ดราฟต์และฟุตเทจไว้ให้ 30 วัน</strong> เพื่อเผื่อกรณีต้องการแก้ไขเพิ่มเติมในภายหลัง</li>
+        </ul>
+      </div>
+    </section>
+    
+    <hr>
+
+    <section id="showcase" >
+        <h2>VISUAL SHOWCASE</h2>
+      
+      <div class="showcase-label">// PRODUCTION_WORKS</div>
+      <div class="video-grid">
+        <div class="video-cell"><iframe src="https://www.youtube.com/embed/5oxkWF7KN2Q" allowfullscreen></iframe></div>
+        <div class="video-cell"><iframe src="https://www.youtube.com/embed/MilyHZtKxvA" allowfullscreen></iframe></div>
+        <div class="video-cell"><iframe src="https://www.youtube.com/embed/94-8X9OTlR0" allowfullscreen></iframe></div>
+        <div class="video-cell"><iframe src="https://www.youtube.com/embed/HscwrXJH6RA" allowfullscreen></iframe></div>
+        <div class="video-cell"><iframe src="https://www.youtube.com/embed/2jZMOfqxY9Y" allowfullscreen></iframe></div>
+        <div class="video-cell"><iframe src="https://www.youtube.com/embed/xpdBlqYjD1s" allowfullscreen></iframe></div>
+        <div class="video-cell"><iframe src="https://www.youtube.com/embed/NZkg5mrNNTU" allowfullscreen></iframe></div>
+        <div class="video-cell"><iframe src="https://www.youtube.com/embed/ITN7qGCOZDE" allowfullscreen></iframe></div>
+      </div>
+      
+      <div class="showcase-divider"></div>
+      
+      <div class="showcase-label">// YOUTUBE_CHANNEL</div>
+      <div class="video-grid">
+        <div class="video-cell"><iframe src="https://www.youtube.com/embed/SvXE1TA0Hzg" allowfullscreen></iframe></div>
+        <div class="video-cell"><iframe src="https://www.youtube.com/embed/OlZfcO-796E" allowfullscreen></iframe></div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
